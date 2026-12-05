@@ -47,7 +47,7 @@ for kind in "${shells[@]}"; do
   out="$(inst --check)"; rc=$?
   [ $rc -eq 2 ] && printf '%s' "$out" | grep -q "installed 0.9.0, latest $(cat "$root/VERSION")" && printf '%s' "$out" | grep -q "story-it-support/VERSION" \
     && ok "$kind: --check on an older install gives both versions and the files that differ (exit 2)" || bad "$kind: --check, older (exit $rc: $out)"
-  printf '%s' "$out" | grep -q "^## 1.0.0" && ! printf '%s' "$out" | grep -q "^## 0.9.0" \
+  printf '%s' "$out" | grep -q "^## 1.1.0" && ! printf '%s' "$out" | grep -q "^## 0.9.0" \
     && ok "$kind: and it shows the changelog entries newer than the installed version, no older one" || bad "$kind: --check, what is new: $out"
   [ "$(cat "$C/story-it-support/VERSION")" = "0.9.0" ] && [ "$(sha "$C/story-it-support/INSTALLED")" = "$rec" ] \
     && ok "$kind: --check changed nothing" || bad "$kind: --check changed an installed file"

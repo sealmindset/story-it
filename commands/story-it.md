@@ -1,7 +1,7 @@
 ---
 name: story-it
 description: Turn dense, tedious documents (a threat model, an audit, a long report) into a story people stay with to the end. Reads one or more documents in full, interviews the person (who it is for, the hero, the villain, the villain's motive, the plot twist, each with three suggestions drawn from the documents), then writes a spoken script built on story loops (stakes, the big question, the head fake, the re-hook), with every figure held to its source. Works with /teleprompt-it for delivery. Only when the user asks -- they run /story-it, or ask to "make a story out of this report", "tell this as a story", "turn this document into a talk people will listen to" -- never start it on your own.
-argument-hint: "<document> [<document> ...] | <story folder> | update | help"
+argument-hint: "<document> [<document> ...] | <story folder> | review <story folder> | update | help"
 allowed-tools:
   - Read
   - Write
@@ -27,8 +27,9 @@ improve a fact to improve a story.
 Dense documents in, a story out. The telling may be dramatic; the facts may not move. Support files live in
 `~/.claude/story-it-support/` (`scripts/`, `references/`); paths below are relative to that folder.
 
-**Input:** whatever follows `/story-it`: one or more documents, or a story folder to go on with, or `update`,
-or `help`. If nothing is given, ask which documents to read (one question).
+**Input:** whatever follows `/story-it`: one or more documents, or a story folder to go on with, or
+`review <story folder>` (only the review in section 8 of the reference, as a table, changing nothing until
+asked), or `update`, or `help`. If nothing is given, ask which documents to read (one question).
 
 <step name="help">
 
@@ -38,6 +39,7 @@ or `help`. If nothing is given, ask which documents to read (one question).
 |---|---|
 | `/story-it <document> [<document> ...]` | Reads the documents, interviews you, then writes the story |
 | `/story-it <story folder>` | Goes on with a story that was started: from where it stopped, or to make edits |
+| `/story-it review <story folder>` | Reviews a story's draft against the loop, step by step, weakest point first |
 | `/story-it update` | Updates the skill and does nothing else |
 | `/story-it help` | Shows this list and does nothing else |
 | `/story-it` | Asks which documents to read |
@@ -105,6 +107,8 @@ write to that folder.
 - **For business people who are not technical, by default.** Short, plain words, no abbreviations they would
   not use, three or four numbers. The listener leaves able to answer: what is the problem, why do I care, can
   we do anything about it, what do you need me to do. Not a walk through the document.
+- **The head fake is the takeaway.** A: what someone who only read the headlines believes, said out loud. B:
+  what the facts say, the contrarian view. And the open door: where B could be wrong and what would change it.
 - **Beliefs put to the test.** What the listener believes, and what the person believes the documents show,
   are each tested against the documents and given a verdict. The person hears every verdict, including one
   that goes against their own thesis.
@@ -146,6 +150,8 @@ Go on unless the person changes it.
 **5 -- Write.** One loop per answer, each saved to `loops/<nn>.json` as it is settled (section 5). Then
 `python3 -I scripts/story_build.py <story>` and `python3 -I scripts/check_story.py <story>`. Fix what the
 check names in the loop or fact file, never in `script.txt`. A run that stopped goes on from the files on disk.
+Then review the draft against the loop (section 8 of the reference): stakes, question, head fake and re-hook,
+loop by loop. Fix what is weak before showing it, and say what you changed.
 
 **6 -- Review and edit.** Show the whole script, then what was made up for the telling, then ask what to
 change (section 7). No length or timing is imposed. Their wording wins; put it in the loop's file, build and
