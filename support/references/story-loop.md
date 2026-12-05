@@ -54,6 +54,8 @@ Read every source in full first. Then look for:
   person every verdict, with the evidence, including when the documents go against their own thesis.
   A belief the documents overturn is a head fake. A thesis the documents support is the point of the story.
   A thesis they do not support is not told as though they did.
+  When one of the documents already lists beliefs with verdicts (a threat model's "what the model revealed"),
+  start from those: offer them in the interview, and do not test them a second time.
 - **A head fake can also be a telling.** The person may bring one of their own: an anecdote, an old story, or
   a distraction (everyone watches the gate while the way in is the drain). That is allowed and often better.
   It is marked `"twist_kind": "telling"` and listed under `invented`, so nobody mistakes it for a finding.
