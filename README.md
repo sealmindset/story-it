@@ -39,6 +39,7 @@ You also need Python 3, `pdftotext` (from poppler) for PDFs, and `pandoc` for ot
 |---|---|
 | `/story-it <document> [<document> ...]` | Reads the documents, interviews you, then writes the story |
 | `/story-it <story folder>` | Goes on with a story that was started: from where it stopped, or to make edits |
+| `/story-it review <story folder>` | Reviews a story's draft against the loop, step by step, weakest point first |
 | `/story-it update` | Updates the skill and does nothing else |
 | `/story-it help` | Shows this list and does nothing else |
 | `/story-it` | Asks which documents to read |

@@ -36,6 +36,15 @@ the document, read out its tables or sound like a set of accounts. It gives the 
    different one. The gap between what they expected and what is true is what makes the story hard to leave.
 4. **The re-hook.** The moment a loop closes, open the next one: a new question the answer just raised.
 
+**The head fake is the takeaway of any story, and it has three parts:**
+- **A: what the headlines say.** What someone believes who has only read the headlines. Say it out loud, as
+  theirs ("if you've read the headlines…"), and let it stand for a beat. A twist nobody was led toward is not one.
+- **B: what the facts say.** The contrarian view, resting on the documents. The sharpest form turns A around
+  ("the danger isn't that it stops listening; it's that it never stops").
+- **The open door.** Say where B could be wrong and what would change it ("for most of these we could not yet
+  see; if they turn out fine, I'll come back and say so"). Contrarian and closed-minded is just another
+  headline. This is also where a limit the documents state gets said.
+
 One loop makes a story. Loops that run one into the next make a story people stay with to the end. Run as many
 loops as the documents hold real surprises, and no more: one loop per surprise, usually one to five.
 
@@ -184,3 +193,22 @@ story's own ("three things", "the second surprise") are written as words.
   to run. That skill sets pace, length and rehearsal. Offer it; never do it unasked.
 - The story and its sources stay on this computer. Sending it anywhere (a page, a message, a post) is the
   person's call, asked each time.
+
+## 8. Review the draft against the loop, before showing it
+
+Read the built script as the listener, loop by loop, and answer plainly. Fix what fails in the loop's file,
+then build and check again. Tell the person what you found and changed. If they ask for a review, give them
+this table for every loop, the weakest point first.
+
+| Step | It holds when | Common failure |
+|---|---|---|
+| Stakes | In the first two sentences the listener knows whose problem this is (theirs), what they could lose, and why now | "Everyone worries about…": no one in particular, nothing at risk, no clock |
+| Big question | One question is open, and nothing answers it for at least a beat | Answered in the next breath; or two questions at once |
+| Head fake | A is said as the headline belief; B rests on a fact; the open door is there | The answer is given away in the set-up ("you expect X; it's not"); two twists in one loop, so the second gets no set-up |
+| Re-hook | The last line raises a question the listener now wants answered, and the next loop opens by answering it | A flat hand-over ("so how many things…"); a list; a summary |
+
+And for the whole story: each loop is needed for one of the four answers; no paragraph reads like a list or a
+table; the numbers are few; it ends on what to do, tied back to the headline it overturned.
+
+No story is impossible to stop listening to, and never tell the person this one is. Say which steps hold and
+which are weak.

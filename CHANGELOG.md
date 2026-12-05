@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 -- 2026-12-05
+
+- The head fake is now defined in three parts: what someone who only read the headlines believes, what the
+  facts say instead, and the open door (where that could be wrong, and what would change it).
+- Every draft is reviewed against the loop before you see it: stakes, big question, head fake and re-hook,
+  loop by loop. `/story-it review <story folder>` gives you that review as a table.
+
 ## 1.0.0 -- 2026-12-05
 
 First release.
