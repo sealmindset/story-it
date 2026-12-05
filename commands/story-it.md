@@ -112,6 +112,9 @@ write to that folder.
 - **The same every time, and different every time** (section 9 of the reference). Each head fake has a shape
   and a story never uses one twice; the kind of document picks its playbook; and `story_history.py` says what
   the person's last stories did, so this one opens and turns another way.
+- **Break every big count down, and never make up a cause.** Before a number is used, find what it is made of;
+  a total that is nearly all one thing is the story. Who made something and whose fault it is come from the
+  documents or are said to be unrecorded. Ask for the appendix or data a document points to.
 - **Beliefs put to the test.** What the listener believes, and what the person believes the documents show,
   are each tested against the documents and given a verdict. The person hears every verdict, including one
   that goes against their own thesis.
@@ -138,7 +141,8 @@ and offer `~/stories` or one they pick. Exit 2: say which document was not read 
 on without it. Then read every file in `sources/` in full, in parts if it is long. No skimming: the surprises
 are usually in the tables and the limits, not the summary.
 
-**2 -- Mine.** Follow `references/story-loop.md`, section 2. Find the surprises, the stakes, the questions and
+**2 -- Mine.** Follow `references/story-loop.md`, section 2. Ask for any document the sources point to, and break
+every big count down before using it. Find the surprises, the stakes, the questions and
 what leads from one to the next. Test the beliefs (the listener's, and the person's own once they give them)
 against the documents, and give each a verdict with its evidence. Write each as a fact file in `facts/` the moment it is found, with its quote
 copied from the source. Tell the person in a few lines what the documents are and the strongest surprises found.

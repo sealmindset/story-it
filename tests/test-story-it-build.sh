@@ -174,6 +174,12 @@ has 'A playbook for each kind of document' "$R" "the reference has a playbook pe
 for kind in '`risk`' '`audit`' '`financial`' '`project review`' '`vendor`'; do has "**$kind:" "$R" "the reference has the $kind playbook"; done
 has 'They can overrule it.' "$R" "the person can overrule the sameness check"
 has 'story_history.py' "$C" "the skill lists the history script"
+has 'Break every big count down before using it.' "$R" "a big count is broken down first"
+has 'Get the documents behind the document.' "$R" "it asks for the documents a document points to"
+has 'Never make up a cause, or who is to blame.' "$R" "a cause is never made up"
+has 'Do not put it on the listener' "$R" "the problem is not laid on the listener"
+has '| Cause and blame |' "$R" "the review checks cause and blame"
+has 'Break every big count down, and never make up a cause.' "$C" "the skill states both rules"
 has 'When the input is exactly `help`' "$C" "help shows the list and stops"
 has '| `/story-it help` | Shows this list and does nothing else |' README.md "the README lists how to run it"
 exit $fail
