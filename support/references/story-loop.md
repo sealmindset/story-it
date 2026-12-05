@@ -148,13 +148,13 @@ line each: question, expected answer, real answer) and write.
 A whole story in one answer is long enough to be cut off. So each piece is its own small file, written as soon
 as it is settled, and a script puts the story together. A run that stopped goes on from what is on disk.
 
-- `brief.json`: `title`, `audience`, `points` (`problem`, `why_care`, `can_we`, `ask`), `after`, `delivery`,
+- `brief.json`: `title`, `audience`, `kind` and `opening` (section 9), `points` (`problem`, `why_care`, `can_we`, `ask`), `after`, `delivery`,
   `frame` (optional), `terms` (abbreviations this audience uses, such as `AI`), `must`, `must_not`, and `cast`: `hero` and `villain`,
   each `{who, kind, facts, motive}` where `kind` is `real` (with the fact ids it rests on) or `invented`.
 - `facts/<id>.json`, one per fact (`F1.json`): `id`, `claim` (one plain sentence), `source` (a file under
   `sources/`), `quote` (copied from that file, never retyped).
 - `loops/<nn>.json`, one per loop (`01.json`), one loop per answer: `stakes` (`character`, `at_risk`,
-  `urgency`), `question`, `expect`, `twist`, `twist_facts` (the fact ids the twist rests on) or `twist_kind`:
+  `urgency`), `question`, `shape` (section 9), `expect`, `twist`, `twist_facts` (the fact ids the twist rests on) or `twist_kind`:
   `telling` (the twist is an anecdote or a distraction, and is listed under `invented`), `rehook` (empty
   only in the last loop), `facts` (every other fact id the script uses), `invented` (a list, may be empty),
   and `script` (the words).
@@ -212,3 +212,58 @@ table; the numbers are few; it ends on what to do, tied back to the headline it 
 
 No story is impossible to stop listening to, and never tell the person this one is. Say which steps hold and
 which are weak.
+
+## 9. The same every time, and different every time
+
+What never changes is in sections 0, 1 and 4: the four answers, the three-part head fake, the facts. A story
+goes flat when everything else is the same too. Three things keep it from that.
+
+### Shapes of head fake
+
+A head fake turns the listener one of these ways. Save the one each loop uses as its `shape`. A story never
+uses the same shape twice (the check fails), so its turns do not all feel alike.
+
+| Shape | The listener expects | The facts show |
+|---|---|---|
+| `wrong villain` | Someone is doing this to us | Nobody is; it is neglect, habit, or us |
+| `wrong size` | The big number is the problem | The number that matters is another one, often what could not be seen |
+| `wrong fix` | Something to buy or build | Something to decide, name or stop doing |
+| `wrong clock` | It is new, or it can wait | It is old and overdue; or what changed is only the speed |
+| `reversal` | The danger is X | The danger is the opposite of X |
+| `other` | Anything else | Say which in the loop's `twist` |
+
+Pick the shape from what the documents hold. Never force a fact into a shape.
+
+### How it opens
+
+Save it in `brief.json` as `opening`: `headline` (what everyone has read), `scene` (a moment, told as
+"picture this"), `question` (asked of the listener), `number` (one figure, then what it counts),
+`confession` (something the teller got wrong), or `other`.
+
+### Do not tell the last story again
+
+Before the plan, run `python3 -I scripts/story_history.py <story>`. It lists what the person's earlier stories
+did and prints `AVOID` for anything the last two both did (the opening, the setting, the first head fake's
+shape). Do something else, and tell the person in a line: "your last two opened on a headline, so this one
+opens on a scene." They can overrule it.
+
+### A playbook for each kind of document
+
+Recognise the kind from the document itself, tell the person which you are using, and save it in `brief.json`
+as `kind`. Each playbook is the document's own method in plain words, with where its surprises usually are.
+Use a step only where it carries an insight. A document that fits none of them is `other`: use sections 1 and 2.
+
+- **`risk`: a risk assessment or threat model.** The six steps in section 2. Surprises: what was crossed off;
+  how much could not be checked; a fix that is a decision and not a purchase.
+- **`audit`: an audit or a compliance review.** We agreed what good looks like. We looked at a sample. We
+  found where practice differs from the rule. We asked whether it matters. Surprises: the rule everyone
+  follows that protects nothing; the gap nobody was asked about; a finding repeated from last time.
+- **`financial`: a financial report, budget or forecast.** Where the money came from. Where it went. What
+  changed since last time. What that means for next time. Surprises: the small line that grew fastest; the
+  saving that cost more elsewhere; the figure that depends on one assumption.
+- **`project review`: a post-mortem or lessons learned.** What we set out to do. What happened. Where it
+  turned. What we would do again. Surprises: the cause is earlier and duller than the failure; the thing that
+  worked was not in the plan; the warning that was given and filed.
+- **`vendor`: an assessment of a supplier or a product.** What we rely on them for. What they can reach. What
+  has gone wrong for them before. What we would do if they stopped tomorrow. Surprises: the supplier nobody
+  chose; access granted once and never reviewed; who they in turn depend on.

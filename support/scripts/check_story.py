@@ -14,6 +14,9 @@ Rule 3: a loop lacks a step: stakes (a character, something at risk, urgency), t
 Rule 4: a figure in a loop's script is in none of the facts that loop cites. Small counts are written as words.
 Rule 6: brief.json does not answer one of the four questions the story is for (points: problem, why_care,
         can_we, ask); or a loop's script uses an abbreviation in capitals that is not in the brief's "terms".
+Rule 7: brief.json does not say how the story opens (headline, scene, question, number, confession, other); a
+        loop does not say the shape of its head fake (wrong villain, wrong size, wrong fix, wrong clock,
+        reversal, other); or two loops use the same shape, other than "other".
 Rule 5: script.txt, when it is there, holds a figure that is in no fact at all (a change made by hand).
 Each failure prints as "FAIL <reason>"; any failure exits 1.
 """
@@ -26,6 +29,8 @@ import story_build  # noqa: E402
 
 POINTS = (("problem", "what is the problem"), ("why_care", "why do I care"), ("can_we", "can we do anything about it"),
           ("ask", "what do you need me to do"))
+SHAPES = ("wrong villain", "wrong size", "wrong fix", "wrong clock", "reversal", "other")
+OPENINGS = ("headline", "scene", "question", "number", "confession", "other")
 NUMBER = r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?"
 
 
@@ -49,6 +54,8 @@ def problems(root):
     for key, name in POINTS:
         if not (brief.get("points") or {}).get(key):
             out.append(f"brief.json does not answer '{name}' (points.{key}): the story is for people who need that answered")
+    if brief.get("opening") not in OPENINGS:
+        out.append(f"brief.json must say how the story opens ('opening'): one of {', '.join(OPENINGS)}")
     for role in ("hero", "villain"):
         c = (brief.get("cast") or {}).get(role) or {}
         if not c.get("who"):
@@ -97,6 +104,15 @@ def problems(root):
             ok |= held.get(f, set())
         for fig in sorted(figures(l.get("script")) - ok):
             out.append(f"loop {i}: the script says {fig}, which is in none of the facts this loop cites")
+    used = {}
+    for i, l in enumerate(loops, 1):
+        shape = l.get("shape")
+        if shape not in SHAPES:
+            out.append(f"loop {i}: must say the shape of its head fake ('shape'): one of {', '.join(SHAPES)}")
+        elif shape != "other" and shape in used:
+            out.append(f"loop {i}: its head fake is a '{shape}', and so is loop {used[shape]}'s: turn one of them another way")
+        else:
+            used[shape] = i
     terms = set(brief.get("terms") or [])
     for i, l in enumerate(loops, 1):
         for word in sorted(set(re.findall(r"\b[A-Z]{2,}s?\b", str(l.get("script") or ""))) - terms):

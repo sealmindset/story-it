@@ -62,6 +62,14 @@ The best twists are beliefs put to the test. It asks what your listeners believe
 documents show, tests both against the documents, and tells you the verdict, including when the documents
 disagree with you.
 
+## Consistent, and never the same story twice
+
+Every story answers the same four questions and holds its facts the same way. What changes: each plot twist
+has a shape (the wrong villain, the wrong size, the wrong fix, the wrong clock, the reversal) and a story never
+uses one twice; the kind of document (a risk assessment, an audit, a financial report, a project review, a
+vendor assessment) picks how its method is told; and it looks at your earlier stories so the next one does not
+open or turn the way the last two did.
+
 ## What it asks you
 
 Before it writes, it interviews you. Each creative question comes with three suggestions drawn from your

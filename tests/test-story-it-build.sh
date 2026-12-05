@@ -31,18 +31,18 @@ def say(name, ok, detail=""):
 def py(name):
     p = subprocess.run([sys.executable, "-I", os.path.join(scripts, name), d], capture_output=True, text=True)
     return p.returncode, p.stdout + p.stderr
-BRIEF = {"title": "The storerooms", "audience": "the board", "after": "fund the list", "delivery": "spoken",
+BRIEF = {"title": "The storerooms", "audience": "the board", "opening": "scene", "kind": "audit", "after": "fund the list", "delivery": "spoken",
          "points": {"problem": "nobody keeps the storerooms", "why_care": "stock walks", "can_we": "yes, a list", "ask": "fund the list"},
          "cast": {"hero": {"who": "the new stores manager", "kind": "invented"},
                   "villain": {"who": "nobody owning it", "kind": "real", "facts": ["F1"], "motive": "it was always someone else's job"}}}
 FACTS = {"F1": {"id": "F1", "claim": "31 of 40 storerooms had no named keeper", "source": "sources/audit.txt", "quote": "Of 40 storerooms, 31 had no named keeper."},
          "F2": {"id": "F2", "claim": "The first fix is a list", "source": "sources/audit.txt", "quote": "The first fix is a list,   not a lock."}}
 LOOPS = {"01": {"stakes": {"character": "the new stores manager", "at_risk": "her first audit", "urgency": "the board meets Friday"},
-                "question": "How many storerooms are at risk?", "expect": "a handful", "twist": "31 of 40 have no keeper", "twist_facts": ["F1"],
+                "question": "How many storerooms are at risk?", "shape": "wrong size", "expect": "a handful", "twist": "31 of 40 have no keeper", "twist_facts": ["F1"],
                 "rehook": "So what do you buy to fix that?", "facts": [], "invented": ["Picture her first morning with the keys."],
                 "script": "Picture a new stores manager. She has until Friday. Of 40 storerooms, 31 have nobody's name on them. So what do you buy to fix that?"},
          "02": {"stakes": {"character": "the board", "at_risk": "the budget", "urgency": "this quarter"},
-                "question": "What do we buy?", "expect": "new locks", "twist": "a list of names", "twist_facts": ["F2"], "rehook": "",
+                "question": "What do we buy?", "shape": "wrong fix", "expect": "new locks", "twist": "a list of names", "twist_facts": ["F2"], "rehook": "",
                 "facts": ["F1"], "invented": [], "script": "Nothing. The first fix is a list, not a lock. Put a name on all 40."}}
 def write(brief=BRIEF, facts=FACTS, loops=LOOPS):
     for sub in ("facts", "loops"):
@@ -55,7 +55,7 @@ write()
 rc, out = py("story_build.py"); say("the build puts the story together from the small files", rc == 0 and "2 loops and 2 facts" in out, out)
 script = open(os.path.join(d, "script.txt")).read(); notes = open(os.path.join(d, "story-notes.md")).read()
 say("script.txt is the loops' words in order and nothing else", script == LOOPS["01"]["script"] + "\n\n" + LOOPS["02"]["script"] + "\n", script)
-for name, text in [("the notes give each loop's four steps", "- **Head fake:** the listener expects a handful. In fact: 31 of 40 have no keeper (F1)"),
+for name, text in [("the notes give each loop's four steps", "- **Head fake (wrong size):** the listener expects a handful. In fact: 31 of 40 have no keeper (F1)"),
                    ("the notes quote the fact behind a loop", '- F1: 31 of 40 storerooms had no named keeper — `sources/audit.txt`: "Of 40 storerooms, 31 had no named keeper."'),
                    ("the last loop is said to have no re-hook", "- **Re-hook:** none: this is the last loop"),
                    ("a real cast member names its fact", "- **Villain:** nobody owning it (real: F1). Wants: it was always someone else's job"),
@@ -91,6 +91,10 @@ case("a brief that does not say what they should do afterwards fails", "brief.js
 case("a brief that does not answer 'why do I care' fails", "brief.json does not answer 'why do I care'", brief=B(points={"problem": "p", "can_we": "c", "ask": "a"}))
 case("an abbreviation the audience does not use fails", "loop 2: the script uses the abbreviation EDR", loops=L("02", script="Nothing. The EDR has it."))
 case("an abbreviation listed in the brief's terms passes", "", brief=B(terms=["EDR"]), loops=L("02", script="Nothing. The EDR has it."), expect_ok=True)
+case("a brief that does not say how the story opens fails", "brief.json must say how the story opens", brief=B(opening=""))
+case("a loop with no shape for its head fake fails", "loop 1: must say the shape of its head fake", loops=L("01", shape="twisty"))
+case("two loops with the same shape fail", "loop 2: its head fake is a 'wrong size', and so is loop 1's", loops=L("02", shape="wrong size"))
+case("two loops marked other pass", "", loops=dict(L("01", shape="other"), **{"02": dict(LOOPS["02"], shape="other")}), expect_ok=True)
 case("no hero fails", "brief.json has no hero", brief=C("hero", who=""))
 case("a cast member not marked real or invented fails", "the villain must be marked 'real' or 'invented'", brief=C("villain", kind="composite"))
 case("a real cast member resting on no fact fails", "the villain is marked real and rests on no fact", brief=C("villain", facts=[]))
@@ -111,6 +115,24 @@ case("a figure in the script that no cited fact holds fails", "loop 1: the scrip
 case("a figure held by a fact the loop does not cite fails", "loop 2: the script says 40", loops=L("02", facts=[]))
 case("a figure typed into script.txt by hand fails", "script.txt says 90%, which is in no fact",
      after=lambda: open(os.path.join(d, "script.txt"), "a").write("That is 90% of them.\n"))
+write(); py("story_build.py")
+say("the notes name each head fake's shape, the kind of document and the opening", "- **Head fake (wrong size):**" in open(os.path.join(d, "story-notes.md")).read()
+    and "Kind of document: audit. Opens on: scene." in open(os.path.join(d, "story-notes.md")).read())
+# earlier stories beside this one: what the last two both did is to be avoided
+home = os.path.dirname(d)
+def old(name, opening, frame, shapes):
+    os.makedirs(os.path.join(home, name, "loops"))
+    json.dump({"opening": opening, "frame": frame, "kind": "risk"}, open(os.path.join(home, name, "brief.json"), "w"))
+    for i, s in enumerate(shapes): json.dump({"shape": s}, open(os.path.join(home, name, "loops", f"0{i}.json"), "w"))
+rc, out = py("story_history.py"); say("with no earlier story it says so", rc == 0 and "no earlier story" in out, out)
+old("2026-11-01-a", "headline", "a siege", ["reversal", "wrong fix"])
+old("2026-11-20-b", "headline", "a kitchen", ["reversal"])
+old("2026-10-01-c", "number", "a siege", ["wrong size"])
+os.makedirs(os.path.join(home, "2026-11-25-broken")); open(os.path.join(home, "2026-11-25-broken", "brief.json"), "w").write("{cut")
+rc, out = py("story_history.py")
+say("it lists the earlier stories, newest first, and not this one", rc == 0 and out.index("2026-11-20-b") < out.index("2026-11-01-a") < out.index("2026-10-01-c") and "widgets" not in out, out)
+say("it says to avoid the opening and first shape the last two both used", "AVOID opening: the last two stories both used 'headline'" in out and "AVOID first shape: the last two stories both used 'reversal'" in out, out)
+say("a setting only one of the last two used is not flagged, and a story that cannot be read is passed over", "AVOID frame" not in out and "broken" not in out, out)
 sys.exit(bad)
 PY
 
@@ -147,6 +169,11 @@ has 'The open door.' "$R" "a head fake says where it could be wrong"
 has 'Review the draft against the loop, before showing it' "$R" "a draft is reviewed against the loop"
 has 'never tell the person this one is' "$R" "the review does not promise the impossible"
 has '| `/story-it review <story folder>` |' README.md "the README lists the review"
+has 'uses the same shape twice (the check fails)' "$R" "a story never uses a shape twice"
+has 'A playbook for each kind of document' "$R" "the reference has a playbook per kind of document"
+for kind in '`risk`' '`audit`' '`financial`' '`project review`' '`vendor`'; do has "**$kind:" "$R" "the reference has the $kind playbook"; done
+has 'They can overrule it.' "$R" "the person can overrule the sameness check"
+has 'story_history.py' "$C" "the skill lists the history script"
 has 'When the input is exactly `help`' "$C" "help shows the list and stops"
 has '| `/story-it help` | Shows this list and does nothing else |' README.md "the README lists how to run it"
 exit $fail
