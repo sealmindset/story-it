@@ -109,6 +109,9 @@ write to that folder.
   we do anything about it, what do you need me to do. Not a walk through the document.
 - **The head fake is the takeaway.** A: what someone who only read the headlines believes, said out loud. B:
   what the facts say, the contrarian view. And the open door: where B could be wrong and what would change it.
+- **The same every time, and different every time** (section 9 of the reference). Each head fake has a shape
+  and a story never uses one twice; the kind of document picks its playbook; and `story_history.py` says what
+  the person's last stories did, so this one opens and turns another way.
 - **Beliefs put to the test.** What the listener believes, and what the person believes the documents show,
   are each tested against the documents and given a verdict. The person hears every verdict, including one
   that goes against their own thesis.
@@ -125,6 +128,7 @@ write to that folder.
 |---|---|
 | `new_story.sh <date> <slug> <document>...` | Makes the story folder and copies each document in as text (`sources/`), with where it came from and its hash. Exit 3: the folder syncs to the cloud, nothing made. Exit 2: a document could not be read, and it is named |
 | `story_build.py <story>` | Puts `script.txt` and `story-notes.md` together from `brief.json`, `facts/` and `loops/`. A file that was cut off is named; nothing is left from an earlier run |
+| `story_history.py <story>` | Lists how the person's earlier stories opened, their settings and head-fake shapes, and prints `AVOID` for what the last two both did. Changes nothing |
 | `check_story.py <story>` | Fails when a quote is not in its source word for word, a loop lacks a step, a head fake neither rests on a fact nor is listed as a telling, or the script holds a figure no cited fact holds |
 
 ## Steps
@@ -143,7 +147,7 @@ copied from the source. Tell the person in a few lines what the documents are an
 creative question, specific to these documents, each different in kind. Save the answers to `brief.json` as
 they come. Ask until you can write; do not ask what the answers already tell you.
 
-**4 -- Plan.** Write the four answers (`points` in `brief.json`) and show them. Then show the loops in order, one line each: the question, what the listener will expect, what is
+**4 -- Plan.** Say which kind of document this is and the playbook you are using. Run `python3 -I scripts/story_history.py <story>` and steer away from what it says to avoid. Write the four answers (`points` in `brief.json`) and show them. Then show the loops in order, one line each: the question, what the listener will expect, what is
 true. As many loops as the documents hold real surprises that serve this audience, usually one to five.
 Go on unless the person changes it.
 

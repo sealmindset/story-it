@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 -- 2026-12-05
+
+Stories stay consistent without all sounding alike.
+
+- Each head fake now has a shape: wrong villain, wrong size, wrong fix, wrong clock or reversal. A story never
+  uses the same shape twice; the check fails if it does.
+- The skill recognises the kind of document and uses its playbook: a risk assessment, an audit, a financial
+  report, a project review or a vendor assessment. It tells you which.
+- `story_history.py` reads your earlier stories and says what the last two both did, so the next one opens and
+  turns another way. You can overrule it.
+- A story started before this version needs `opening` in its brief and `shape` in each loop before it checks.
+
 ## 1.1.0 -- 2026-12-05
 
 - The head fake is now defined in three parts: what someone who only read the headlines believes, what the
