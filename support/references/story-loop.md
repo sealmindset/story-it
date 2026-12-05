@@ -1,0 +1,129 @@
+# The story loop, and how to build one from dense documents
+
+A dense document (a threat model, an audit, a 140-page report) is read by almost nobody. A story about what is
+in it gets heard. The loop below is how attention is held: people keep listening while the outcome is still open.
+
+The telling may be dramatic. The facts may not move. That is the one rule this file keeps coming back to.
+
+## 1. One loop, four steps
+
+1. **Stakes.** The listener has to care before anything else works. Stakes are three things together:
+   - a **character** they can root for,
+   - **something at risk** for that character,
+   - **urgency**: a reason it matters now and not next quarter.
+   Stakes do not need to be life or death. They need to matter to this audience.
+2. **The big question.** Give just enough context that a question forms in the listener's mind, and do not
+   answer it yet. The stakes get attention; the open question keeps it.
+3. **The head fake.** Let the stakes and the question point the listener toward one answer, then show them a
+   different one. The gap between what they expected and what is true is what makes the story hard to leave.
+4. **The re-hook.** The moment a loop closes, open the next one: a new question the answer just raised.
+
+One loop makes a story. Loops that run one into the next make a story people stay with to the end. Run as many
+loops as the documents hold real surprises, and no more: one loop per surprise, usually one to five.
+
+## 2. Where each step comes from in a dense document
+
+Read every source in full first. Then look for:
+
+- **Surprises (head fakes).** Anything a reasonable reader would get wrong before seeing the data: the top
+  recommendation is a process and not a product; the biggest number is what could not be checked; the thing
+  everyone worries about is not where the exposure is. A head fake states both sides: what the listener
+  expects, and what the document shows. If the documents hold no surprise, say so. Never make one up.
+- **Stakes.** Who in the document owns the problem, what they stand to lose, and any date, deadline, count
+  that is growing, or review that is coming.
+- **Big questions.** The question each surprise answers. Write the question first, then check the story does
+  not answer it before the head fake.
+- **Re-hooks.** What each answer makes the listener ask next. The order of the loops follows these.
+
+Write each candidate as a fact file the moment it is found (section 4). A candidate with no quote is not a fact.
+
+## 3. The interview
+
+Never start writing before the person has answered. Ask in rounds of at most four questions, each a select,
+and stop when you can write.
+
+**Every creative question comes with three suggestions**, so the person is choosing and reacting, not facing a
+blank page. A fourth choice, their own answer, is always open (the select's "Other"). Each suggestion:
+- is specific to these documents: it names the role, the number or the event it draws on;
+- is different in kind from the other two (a person, a force, a situation), not three versions of one idea;
+- says in a few words why it would work for this audience;
+- may draw on a real-world example. A real event offered as a suggestion is one you can name and the person
+  can look up. If you are recalling it and have not checked it in this run, say "from memory, not checked".
+
+Round 1, the brief:
+- **Who is this for,** and what do they already believe about the subject?
+- **What should they do afterwards?** One thing: fund it, stop it, ask about it, remember it.
+- **How will it be delivered?** Spoken is the default (a talk, a video, a meeting); or to be read.
+- **Anything that must be said, or must not?** Names, numbers, a phrase; subjects to stay away from.
+
+Round 2, the cast and the turn. Ask each of these, with three suggestions:
+- **"Do you have a hero in mind to root for?"** Someone the audience can see themselves in or wants to win.
+- **"Do you have a villain in mind?"** A person, a group, or a force (time, drift, nobody owning it).
+- **"What is motivating the villain?"** What it wants, or why it keeps happening.
+- **"Is there a plot twist you want to use?"** Offer the three strongest surprises found in the documents.
+
+Round 3, only if still open: what is at risk for the hero, and why now.
+
+Save the answers in `brief.json` as they are given. Then show the plan in a few lines (the loops in order, one
+line each: question, expected answer, real answer) and write.
+
+## 4. What may be made up, and what may not
+
+| | May be made up for the telling | Never made up |
+|---|---|---|
+| Cast | A hero or villain who stands for a kind of person or a force | A real, named person cast as the villain |
+| Scenes | A scene that shows how something could happen, told as "picture this" or "imagine" | A scene told as though it happened |
+| Stakes | Why it would matter to someone like the hero | A deadline, a loss or a cost the documents do not hold |
+| Figures | Nothing | Every number, date, count, name of a system, and finding |
+| The twist | How it is revealed | The twist itself: it is a fact from the documents |
+
+- Everything made up is listed: the cast member is marked `invented` in `brief.json`, and each loop lists what
+  it made up under `invented`. `story-notes.md` then says what is real and what is the telling.
+- A real-world event used in the script is a fact like any other: save the page that reports it as text under
+  `sources/`, and quote it in a fact file. An event that is not saved and quoted is not in the script.
+- The story never says more than the document. "Could not be checked" stays "could not be checked"; it is
+  never told as "exposed". A limit the document states is said once, plainly, in the story.
+
+## 5. The files, written one at a time
+
+A whole story in one answer is long enough to be cut off. So each piece is its own small file, written as soon
+as it is settled, and a script puts the story together. A run that stopped goes on from what is on disk.
+
+- `brief.json`: `title`, `audience`, `after`, `delivery`, `must`, `must_not`, and `cast`: `hero` and `villain`,
+  each `{who, kind, facts, motive}` where `kind` is `real` (with the fact ids it rests on) or `invented`.
+- `facts/<id>.json`, one per fact (`F1.json`): `id`, `claim` (one plain sentence), `source` (a file under
+  `sources/`), `quote` (copied from that file, never retyped).
+- `loops/<nn>.json`, one per loop (`01.json`), one loop per answer: `stakes` (`character`, `at_risk`,
+  `urgency`), `question`, `expect`, `twist`, `twist_facts` (the fact ids the twist rests on), `rehook` (empty
+  only in the last loop), `facts` (every other fact id the script uses), `invented` (a list, may be empty),
+  and `script` (the words).
+- `story_build.py` then writes `script.txt` (the words only) and `story-notes.md` (the brief, each loop's four
+  steps, the facts with their quotes, and what was made up). `check_story.py` must pass.
+
+Write figures in the script as digits (`31`), so the check can hold them to a fact. Small counts of the
+story's own ("three things", "the second surprise") are written as words.
+
+## 6. Writing the words
+
+- Open on the stakes, in the first two sentences. No greeting, no agenda, no "today I want to talk about".
+- One idea per sentence. Say a number once, with what it counts.
+- Raise the question before the answer, and let a beat pass: a sentence of what people assume.
+- Turn on a plain word: "But", "Except", "Here is what the report found."
+- End each loop on its re-hook, as a question or an unfinished thought.
+- End the story on what the audience should do, from the brief. Not on a question.
+- No length and no timing is imposed here. Write the story at the length it needs; the person reviews it and
+  cuts. Timing and pacing belong to the delivery step.
+- The person's voice: if `~/.claude/story-it/voice.md` exists, read it and write that way. If the
+  `/teleprompt-it` skill is installed and has a voice section, follow it for a spoken script.
+
+## 7. Review, edits, and handing over
+
+- Show the script in full, then the list of what was made up, then ask what to change. Their rewrite of a
+  line is the line: put it in that loop's file as they wrote it, build and check again.
+- If an edit adds a figure no fact holds, say which one and ask for its source. Do not drop it quietly and do
+  not keep it unchecked.
+- When they are happy and the delivery is spoken, offer to hand it to `/teleprompt-it` if that skill is
+  installed: copy `script.txt` into a new talk folder as its script, with the brief, and tell them the command
+  to run. That skill sets pace, length and rehearsal. Offer it; never do it unasked.
+- The story and its sources stay on this computer. Sending it anywhere (a page, a message, a post) is the
+  person's call, asked each time.
