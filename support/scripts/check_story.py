@@ -9,8 +9,8 @@ Rule 2: a fact has no claim or quote, its source is not a file under sources/, o
         word for word (only white space is normalised).
 Rule 3: a loop lacks a step: stakes (a character, something at risk, urgency), the big question, the head fake
         (what the listener expects, and what is true instead), its script; any loop but the last lacks a
-        re-hook; the head fake rests on no fact, so the surprise is not a real one; it cites a fact that does
-        not exist.
+        re-hook; the head fake neither rests on a fact nor is marked as made up for the telling ("twist_kind":
+        "telling", and listed under "invented"); it cites a fact that does not exist.
 Rule 4: a figure in a loop's script is in none of the facts that loop cites. Small counts are written as words.
 Rule 5: script.txt, when it is there, holds a figure that is in no fact at all (a change made by hand).
 Each failure prints as "FAIL <reason>"; any failure exits 1.
@@ -80,8 +80,11 @@ def problems(root):
         missing = sorted({f for f in cited if f not in facts})
         if missing:
             out.append(f"loop {i}: cites {', '.join(missing)}, which is not in facts/")
-        if not [f for f in l.get("twist_facts") or [] if f in facts]:
-            out.append(f"loop {i}: the head fake rests on no fact, so the surprise is not a real one")
+        if l.get("twist_kind") == "telling":
+            if not l.get("invented"):
+                out.append(f"loop {i}: its head fake is made up for the telling, so it must be listed under 'invented'")
+        elif not [f for f in l.get("twist_facts") or [] if f in facts]:
+            out.append(f"loop {i}: the head fake rests on no fact: cite one, or mark it \"twist_kind\": \"telling\" and list it under 'invented'")
         ok = set()
         for f in cited:
             ok |= held.get(f, set())

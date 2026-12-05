@@ -28,7 +28,11 @@ Read every source in full first. Then look for:
 - **Surprises (head fakes).** Anything a reasonable reader would get wrong before seeing the data: the top
   recommendation is a process and not a product; the biggest number is what could not be checked; the thing
   everyone worries about is not where the exposure is. A head fake states both sides: what the listener
-  expects, and what the document shows. If the documents hold no surprise, say so. Never make one up.
+  expects, and what the document shows.
+- **A head fake can also be a telling.** The person may bring one of their own: an anecdote, an old story, or
+  a distraction (everyone watches the gate while the way in is the drain). That is allowed and often better.
+  It is marked `"twist_kind": "telling"` and listed under `invented`, so nobody mistakes it for a finding.
+  What you may not do is present a made-up surprise as something the documents found.
 - **Stakes.** Who in the document owns the problem, what they stand to lose, and any date, deadline, count
   that is growing, or review that is coming.
 - **Big questions.** The question each surprise answers. Write the question first, then check the story does
@@ -60,9 +64,14 @@ Round 2, the cast and the turn. Ask each of these, with three suggestions:
 - **"Do you have a hero in mind to root for?"** Someone the audience can see themselves in or wants to win.
 - **"Do you have a villain in mind?"** A person, a group, or a force (time, drift, nobody owning it).
 - **"What is motivating the villain?"** What it wants, or why it keeps happening.
-- **"Is there a plot twist you want to use?"** Offer the three strongest surprises found in the documents.
+- **"Is there a plot twist you want to use?"** Offer the three strongest surprises found in the documents,
+  and say that a twist of their own (an anecdote, a distraction) is welcome.
 
-Round 3, only if still open: what is at risk for the hero, and why now.
+There may be several villains, each with its own motive: one per loop works well.
+
+Round 3, only if still open: what is at risk for the hero, why now, and **"Is there an old story or a
+setting to tell it in?"** (a siege, a heist, a ship, a kitchen), with three suggestions. A setting gives every
+loop the same picture to return to. Save it in `brief.json` as `frame`.
 
 Save the answers in `brief.json` as they are given. Then show the plan in a few lines (the loops in order, one
 line each: question, expected answer, real answer) and write.
@@ -75,7 +84,8 @@ line each: question, expected answer, real answer) and write.
 | Scenes | A scene that shows how something could happen, told as "picture this" or "imagine" | A scene told as though it happened |
 | Stakes | Why it would matter to someone like the hero | A deadline, a loss or a cost the documents do not hold |
 | Figures | Nothing | Every number, date, count, name of a system, and finding |
-| The twist | How it is revealed | The twist itself: it is a fact from the documents |
+| The twist | How it is revealed; or the whole twist, when it is an anecdote or a distraction, marked as a telling | A made-up surprise presented as a finding of the documents |
+| Named products and companies | Nothing | What a real, named product or company does or cannot do: quote a source, or say it without the name |
 
 - Everything made up is listed: the cast member is marked `invented` in `brief.json`, and each loop lists what
   it made up under `invented`. `story-notes.md` then says what is real and what is the telling.
@@ -89,12 +99,13 @@ line each: question, expected answer, real answer) and write.
 A whole story in one answer is long enough to be cut off. So each piece is its own small file, written as soon
 as it is settled, and a script puts the story together. A run that stopped goes on from what is on disk.
 
-- `brief.json`: `title`, `audience`, `after`, `delivery`, `must`, `must_not`, and `cast`: `hero` and `villain`,
+- `brief.json`: `title`, `audience`, `after`, `delivery`, `frame` (optional), `must`, `must_not`, and `cast`: `hero` and `villain`,
   each `{who, kind, facts, motive}` where `kind` is `real` (with the fact ids it rests on) or `invented`.
 - `facts/<id>.json`, one per fact (`F1.json`): `id`, `claim` (one plain sentence), `source` (a file under
   `sources/`), `quote` (copied from that file, never retyped).
 - `loops/<nn>.json`, one per loop (`01.json`), one loop per answer: `stakes` (`character`, `at_risk`,
-  `urgency`), `question`, `expect`, `twist`, `twist_facts` (the fact ids the twist rests on), `rehook` (empty
+  `urgency`), `question`, `expect`, `twist`, `twist_facts` (the fact ids the twist rests on) or `twist_kind`:
+  `telling` (the twist is an anecdote or a distraction, and is listed under `invented`), `rehook` (empty
   only in the last loop), `facts` (every other fact id the script uses), `invented` (a list, may be empty),
   and `script` (the words).
 - `story_build.py` then writes `script.txt` (the words only) and `story-notes.md` (the brief, each loop's four

@@ -98,7 +98,9 @@ case("a loop with no urgency fails", "loop 1: the stakes lack 'urgency'", loops=
 case("a loop with no big question fails", "loop 1: lacks the big question", loops=L("01", question=""))
 case("a loop that does not say what the listener expects fails", "loop 2: lacks what the listener expects", loops=L("02", expect=""))
 case("a loop that is not the last and has no re-hook fails", "loop 1: lacks a re-hook", loops=L("01", rehook=""))
-case("a head fake resting on no fact fails", "loop 1: the head fake rests on no fact, so the surprise is not a real one", loops=L("01", twist_facts=[]))
+case("a head fake resting on no fact fails", "loop 1: the head fake rests on no fact", loops=L("01", twist_facts=[]))
+case("a head fake of the person's own, marked as a telling and listed, passes", "", loops=L("01", twist_facts=[], facts=["F1"], twist_kind="telling"), expect_ok=True)
+case("a telling that is not listed as made up fails", "loop 2: its head fake is made up for the telling, so it must be listed", loops=L("02", twist_facts=[], twist_kind="telling"))
 case("a loop citing a fact that does not exist fails", "loop 2: cites F9, which is not in facts/", loops=L("02", facts=["F9"]))
 case("a figure in the script that no cited fact holds fails", "loop 1: the script says 35, which is in none of the facts this loop cites",
      loops=L("01", script="Of 40 storerooms, 35 have nobody's name on them."))
@@ -118,7 +120,7 @@ has 'story_build.py' "$C" "the skill lists the builder"
 has 'check_story.py' "$C" "the skill lists the checker"
 has 'The facts do not move' "$C" "the skill states the rule on facts"
 has 'A real, named person is never the villain' "$C" "the skill never casts a real person as the villain"
-has 'Never invent one' "$C" "the skill never invents a twist"
+has 'present a made-up surprise as a finding' "$C" "a made-up surprise is never presented as a finding"
 has 'No length or timing is imposed' "$C" "no length or timing is imposed"
 has '/teleprompt-it' "$C" "the skill can hand over to the teleprompter skill"
 has 'Every creative question comes with three suggestions' "$R" "the interview offers three suggestions"
@@ -126,6 +128,8 @@ has 'Do you have a villain in mind?' "$R" "the interview asks for the villain"
 has 'What is motivating the villain?' "$R" "the interview asks for the motive"
 has 'Do you have a hero in mind to root for?' "$R" "the interview asks for the hero"
 has 'Is there a plot twist you want to use?' "$R" "the interview asks for the twist"
+has 'Is there an old story or a' "$R" "the interview asks for a setting"
+has 'What a real, named product or company does or cannot do' "$R" "a claim about a named product needs a source"
 has 'from memory, not checked' "$R" "a recalled real-world example is labelled"
 for step in '**Stakes.**' '**The big question.**' '**The head fake.**' '**The re-hook.**'; do has "$step" "$R" "the reference defines $step"; done
 has 'When the input is exactly `help`' "$C" "help shows the list and stops"

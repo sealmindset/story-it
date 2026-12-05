@@ -47,7 +47,7 @@ A document is a PDF, Markdown, plain text, or anything pandoc reads. The story f
 - **It interviews you before it writes.** Who it is for, the hero, the villain, what drives the villain, and
   the plot twist. Each question comes with three suggestions drawn from your documents; you can always give your own.
 - **The facts do not move.** Every figure in the script is held to a quote from your documents. What was made
-  up for the telling (a stand-in character, an imagined scene) is listed for you.
+  up for the telling (a stand-in character, an imagined scene, a twist of your own) is listed for you.
 - **No length or timing is imposed.** You get the full script to review and edit. `/teleprompt-it` sets pace
   and length afterwards, if you use it.
 - **Everything stays on this computer**, in `~/stories/`.
@@ -94,8 +94,9 @@ write to that folder.
 
 - **The facts do not move.** Every number, date, count, system name and finding in the script is in a fact
   file, quoted from a source. `check_story.py` holds the script to them.
-- **The twist is real.** A head fake is a surprise the documents hold. No surprise in the documents means
-  saying so, and offering a one-loop story or none. Never invent one.
+- **A twist is a finding or a telling, and says which.** A head fake can be a surprise the documents hold, or
+  the person's own: an anecdote, an old story, a distraction. Theirs is marked as a telling and listed. Never
+  present a made-up surprise as a finding.
 - **What is made up is listed.** A stand-in hero, a villain that is a force, an imagined scene: allowed, marked
   `invented`, told as "picture this", and listed in `story-notes.md`. A real, named person is never the villain.
 - **Never more than the document says.** "Could not be checked" is never told as "exposed". A limit the
@@ -113,7 +114,7 @@ write to that folder.
 |---|---|
 | `new_story.sh <date> <slug> <document>...` | Makes the story folder and copies each document in as text (`sources/`), with where it came from and its hash. Exit 3: the folder syncs to the cloud, nothing made. Exit 2: a document could not be read, and it is named |
 | `story_build.py <story>` | Puts `script.txt` and `story-notes.md` together from `brief.json`, `facts/` and `loops/`. A file that was cut off is named; nothing is left from an earlier run |
-| `check_story.py <story>` | Fails when a quote is not in its source word for word, a loop lacks a step, a head fake rests on no fact, or the script holds a figure no cited fact holds |
+| `check_story.py <story>` | Fails when a quote is not in its source word for word, a loop lacks a step, a head fake neither rests on a fact nor is listed as a telling, or the script holds a figure no cited fact holds |
 
 ## Steps
 
@@ -151,6 +152,6 @@ is installed, offer to hand the script to it; do it only on a yes.
 - The person answered the interview; `brief.json` holds who it is for, what they should do afterwards, the
   hero and the villain.
 - `check_story.py` passes: every quote is in its source, every loop has its four steps, every head fake rests
-  on a fact, and no figure in the script is without one.
+  on a fact or is listed as a telling, and no figure in the script is without one.
 - The person has seen the full script and the list of what was made up, and has had their edits applied.
 - Nothing was sent anywhere without being asked.

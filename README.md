@@ -59,7 +59,7 @@ documents, and you can always give your own:
 - Who is this for, and what should they do afterwards?
 - Do you have a hero in mind to root for?
 - Do you have a villain in mind? What is motivating the villain?
-- Is there a plot twist you want to use?
+- Is there a plot twist you want to use? Is there an old story or setting to tell it in?
 
 ## What you get
 
@@ -77,8 +77,8 @@ In `~/stories/<date>-<name>/`:
 | May be made up for the telling | Never made up |
 |---|---|
 | A hero or villain who stands for a kind of person or a force | Any number, date, count, system name or finding |
-| A scene told as "picture this" | The plot twist: it is a fact from your documents |
-| How the twist is revealed | A real, named person cast as the villain |
+| A scene told as "picture this" | A made-up surprise presented as a finding |
+| A plot twist of your own: an anecdote, an old story, a distraction | A real, named person cast as the villain |
 
 ## Your documents stay on your machine
 

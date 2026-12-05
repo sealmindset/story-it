@@ -38,7 +38,8 @@ def render(brief, facts, loops):
     cast = brief.get("cast") or {}
     n = ["<!-- written by story_build.py from brief.json, facts/ and loops/: do not edit -->",
          f"# Story notes: {brief.get('title')}", "",
-         f"For: {brief.get('audience')}. Afterwards they should: {brief.get('after')}. Delivered as: {brief.get('delivery')}.", "",
+         f"For: {brief.get('audience')}. Afterwards they should: {brief.get('after')}. Delivered as: {brief.get('delivery')}."
+         + (f" Set as: {brief['frame']}." if brief.get("frame") else ""), "",
          "## Cast", ""]
     for role in ("hero", "villain"):
         c = cast.get(role) or {}
@@ -50,7 +51,7 @@ def render(brief, facts, loops):
         n += ["", f"## Loop {i}", "",
               f"- **Stakes:** {s.get('character')} could lose {s.get('at_risk')}; the clock: {s.get('urgency')}",
               f"- **Big question:** {l.get('question')}",
-              f"- **Head fake:** the listener expects {l.get('expect')}. In fact: {l.get('twist')} ({', '.join(l.get('twist_facts') or [])})",
+              f"- **Head fake:** the listener expects {l.get('expect')}. In fact: {l.get('twist')} ({'made up for the telling' if l.get('twist_kind') == 'telling' else ', '.join(l.get('twist_facts') or [])})",
               f"- **Re-hook:** {l.get('rehook') or 'none: this is the last loop'}", "", "Facts this loop rests on:", ""]
         for fid in dict.fromkeys((l.get("facts") or []) + (l.get("twist_facts") or [])):
             f = facts.get(fid) or {}
