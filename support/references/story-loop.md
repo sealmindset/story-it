@@ -50,7 +50,19 @@ loops as the documents hold real surprises, and no more: one loop per surprise, 
 
 ## 2. Where each step comes from in a dense document
 
-Read every source in full first. Then look for:
+Read every source in full first.
+
+**Get the documents behind the document.** A report often says its names, lists or data are somewhere else
+("the names are in the appendix", "see the technical companion"). Ask for those before the interview, in one
+line naming each. A summary gives the counts; the pattern is usually in the list behind them.
+
+**Break every big count down before using it.** A number like "634 agents" is not one thing. Ask what it is
+made of: by who or what made them, by kind, by name, by age, by owner. Count the groups and tell the person
+what you found ("all but 11 carry the same few dozen product names"). A count that is nearly all one thing is
+often the real story, and telling it as an undivided number gets the story wrong. When the breakdown is your
+own count from a list, save it as a fact whose claim says "counted from", and list it as a count, not a quote.
+
+Then look for:
 
 - **Surprises (head fakes).** Anything a reasonable reader would get wrong before seeing the data: the top
   recommendation is a process and not a product; the biggest number is what could not be checked; the thing
@@ -136,6 +148,11 @@ line each: question, expected answer, real answer) and write.
 | The twist | How it is revealed; or the whole twist, when it is an anecdote or a distraction, marked as a telling | A made-up surprise presented as a finding of the documents |
 | Named products and companies | Nothing | What a real, named product or company does or cannot do: quote a source, or say it without the name |
 
+- **Never make up a cause, or who is to blame.** Who made a thing, why it is there, whose fault it is: if the
+  documents do not establish it, the story says nobody recorded it. A made-up scene may show how something
+  could happen; it may never say who did it or how it came to be ("somebody built it one afternoon").
+- **Do not put it on the listener** ("in your name", "you built these") unless the documents show it is theirs.
+  The listener is the hero because they can act, not because they are at fault.
 - Everything made up is listed: the cast member is marked `invented` in `brief.json`, and each loop lists what
   it made up under `invented`. `story-notes.md` then says what is real and what is the telling.
 - A real-world event used in the script is a fact like any other: save the page that reports it as text under
@@ -206,6 +223,9 @@ this table for every loop, the weakest point first.
 | Big question | One question is open, and nothing answers it for at least a beat | Answered in the next breath; or two questions at once |
 | Head fake | A is said as the headline belief; B rests on a fact; the open door is there | The answer is given away in the set-up ("you expect X; it's not"); two twists in one loop, so the second gets no set-up |
 | Re-hook | The last line raises a question the listener now wants answered, and the next loop opens by answering it | A flat hand-over ("so how many things…"); a list; a summary |
+
+| Cause and blame | Every "who made it" and "whose fault" in the script rests on a fact, or the script says nobody recorded it | A cause supplied by a scene; the problem laid on the listener |
+| Counts | Every big number was broken down first, and the story tells what it is mostly made of | An undivided total that hides that nearly all of it is one thing |
 
 And for the whole story: each loop is needed for one of the four answers; no paragraph reads like a list or a
 table; the numbers are few; it ends on what to do, tied back to the headline it overturned.

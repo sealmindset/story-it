@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 -- 2026-12-05
+
+From a story that got its main point wrong: it told 634 agents as one number, when nearly all of them were the
+same product names repeated, and it made up who built them.
+
+- Every big count is broken down before it is used (by maker, kind, name, owner), and the story tells what it
+  is mostly made of.
+- It asks for the documents a document points to: the appendix, the companion, the data.
+- It never makes up a cause or who is to blame. What the documents do not establish is said to be unrecorded,
+  and the problem is not laid on the listener.
+- The review now checks cause, blame and counts.
+
 ## 1.2.0 -- 2026-12-05
 
 Stories stay consistent without all sounding alike.
