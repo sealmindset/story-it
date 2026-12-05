@@ -6,6 +6,11 @@ First release.
 
 - `/story-it <documents>` reads dense documents in full, interviews you, and writes a story built on story
   loops: stakes, the big question, the head fake, the re-hook.
+- Written by default for business people who are not technical: short, plain words, no abbreviations they
+  would not use. The story answers four questions: what is the problem, why do I care, can we do anything
+  about it, what do you need me to do.
+- Beliefs are put to the test: what the listener believes and what you believe the documents show each get a
+  verdict from the documents, and an overturned belief becomes a head fake.
 - The interview offers three suggestions for each creative question (the hero, the villain, the villain's
   motive, the plot twist), drawn from your documents. Your own answer is always possible.
 - The facts do not move: `check_story.py` holds every figure in the script to a quote from a source. A head

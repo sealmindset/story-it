@@ -40,7 +40,11 @@ def render(brief, facts, loops):
          f"# Story notes: {brief.get('title')}", "",
          f"For: {brief.get('audience')}. Afterwards they should: {brief.get('after')}. Delivered as: {brief.get('delivery')}."
          + (f" Set as: {brief['frame']}." if brief.get("frame") else ""), "",
-         "## Cast", ""]
+         "## What the listener leaves with", ""]
+    pts = brief.get("points") or {}
+    n += [f"- **{q}** {pts.get(k)}" for k, q in (("problem", "What is the problem?"), ("why_care", "Why do I care?"),
+                                                   ("can_we", "Can we do anything about it?"), ("ask", "What do you need me to do?"))]
+    n += ["", "## Cast", ""]
     for role in ("hero", "villain"):
         c = cast.get(role) or {}
         basis = ", ".join(c.get("facts") or []) if c.get("kind") == "real" else "made up for the telling"

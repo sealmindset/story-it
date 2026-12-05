@@ -32,6 +32,7 @@ def py(name):
     p = subprocess.run([sys.executable, "-I", os.path.join(scripts, name), d], capture_output=True, text=True)
     return p.returncode, p.stdout + p.stderr
 BRIEF = {"title": "The storerooms", "audience": "the board", "after": "fund the list", "delivery": "spoken",
+         "points": {"problem": "nobody keeps the storerooms", "why_care": "stock walks", "can_we": "yes, a list", "ask": "fund the list"},
          "cast": {"hero": {"who": "the new stores manager", "kind": "invented"},
                   "villain": {"who": "nobody owning it", "kind": "real", "facts": ["F1"], "motive": "it was always someone else's job"}}}
 FACTS = {"F1": {"id": "F1", "claim": "31 of 40 storerooms had no named keeper", "source": "sources/audit.txt", "quote": "Of 40 storerooms, 31 had no named keeper."},
@@ -87,6 +88,9 @@ def L(n, **kw):
     l = copy.deepcopy(LOOPS); l[n].update(kw); return l
 case("a brief that does not say who it is for fails", "brief.json does not say 'audience'", brief=B(audience=""))
 case("a brief that does not say what they should do afterwards fails", "brief.json does not say 'after'", brief=B(after=""))
+case("a brief that does not answer 'why do I care' fails", "brief.json does not answer 'why do I care'", brief=B(points={"problem": "p", "can_we": "c", "ask": "a"}))
+case("an abbreviation the audience does not use fails", "loop 2: the script uses the abbreviation EDR", loops=L("02", script="Nothing. The EDR has it."))
+case("an abbreviation listed in the brief's terms passes", "", brief=B(terms=["EDR"]), loops=L("02", script="Nothing. The EDR has it."), expect_ok=True)
 case("no hero fails", "brief.json has no hero", brief=C("hero", who=""))
 case("a cast member not marked real or invented fails", "the villain must be marked 'real' or 'invented'", brief=C("villain", kind="composite"))
 case("a real cast member resting on no fact fails", "the villain is marked real and rests on no fact", brief=C("villain", facts=[]))
@@ -132,6 +136,11 @@ has 'Is there an old story or a' "$R" "the interview asks for a setting"
 has 'What a real, named product or company does or cannot do' "$R" "a claim about a named product needs a source"
 has 'from memory, not checked' "$R" "a recalled real-world example is labelled"
 for step in '**Stakes.**' '**The big question.**' '**The head fake.**' '**The re-hook.**'; do has "$step" "$R" "the reference defines $step"; done
+has 'For business people who are not technical, by default' "$C" "the default listener is a non-technical business person"
+has 'Beliefs put to the test' "$C" "beliefs are tested against the documents"
+has 'What do you need me to do?' "$R" "the story answers the four questions"
+has 'including when the documents go against their own thesis' "$R" "a verdict against the person's thesis is told"
+has 'We grouped the problems by what stops them' "$R" "a risk document's method is told in plain words"
 has 'When the input is exactly `help`' "$C" "help shows the list and stops"
 has '| `/story-it help` | Shows this list and does nothing else |' README.md "the README lists how to run it"
 exit $fail

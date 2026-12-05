@@ -5,6 +5,24 @@ in it gets heard. The loop below is how attention is held: people keep listening
 
 The telling may be dramatic. The facts may not move. That is the one rule this file keeps coming back to.
 
+## 0. Who it is for, and what they leave with
+
+Unless the person says otherwise, the listener is a **business person who is not technical**. They are busy,
+they are smart, and they did not read the document. The story is short and uses plain words.
+
+They leave able to answer four questions, and the story answers them in this order:
+
+1. **What is the problem?**
+2. **Why do I care?**
+3. **Can we do anything about it?**
+4. **What do you need me to do?**
+
+Write the four answers in `brief.json` as `points` (one or two plain sentences each) before writing a loop.
+The loops are how those answers are revealed. A loop that serves none of the four is cut.
+
+Everything else in the document is too much information for this listener. The story does not walk through
+the document, read out its tables or sound like a set of accounts. It gives the insight and the point.
+
 ## 1. One loop, four steps
 
 1. **Stakes.** The listener has to care before anything else works. Stakes are three things together:
@@ -29,6 +47,13 @@ Read every source in full first. Then look for:
   recommendation is a process and not a product; the biggest number is what could not be checked; the thing
   everyone worries about is not where the exposure is. A head fake states both sides: what the listener
   expects, and what the document shows.
+- **Beliefs put to the test: the best head fakes.** List what the listener believes about the subject before
+  they hear a word ("these things think for themselves", "we need to buy something"), and what the person
+  telling the story believes (their thesis). Then test each against the documents and give a verdict:
+  **supported**, **not supported**, **partly** (say which part), or **the documents cannot say**. Tell the
+  person every verdict, with the evidence, including when the documents go against their own thesis.
+  A belief the documents overturn is a head fake. A thesis the documents support is the point of the story.
+  A thesis they do not support is not told as though they did.
 - **A head fake can also be a telling.** The person may bring one of their own: an anecdote, an old story, or
   a distraction (everyone watches the gate while the way in is the drain). That is allowed and often better.
   It is marked `"twist_kind": "telling"` and listed under `invented`, so nobody mistakes it for a finding.
@@ -40,6 +65,17 @@ Read every source in full first. Then look for:
 - **Re-hooks.** What each answer makes the listener ask next. The order of the loops follows these.
 
 Write each candidate as a fact file the moment it is found (section 4). A candidate with no quote is not a fact.
+
+**When the document is a risk assessment or a threat model,** its own method is a story the listener can
+follow, and it is usually where the insights are. In plain words:
+1. We wrote down everything that could go wrong, however unlikely.
+2. We crossed off what cannot happen here, and what is safe to ignore.
+3. For what is left, we asked how likely it is, how bad it would be, and how far it would spread.
+4. We worked out what someone would have to do to make it happen.
+5. We grouped the problems by what stops them, because one fix often stops many.
+6. The fixes come in layers, so that when one misses, the next one catches it.
+Use a step only where it carries an insight. Say what a layer does ("something that asks before it acts",
+"a record of what it did"), never the product category or its abbreviation.
 
 ## 3. The interview
 
@@ -55,7 +91,9 @@ blank page. A fourth choice, their own answer, is always open (the select's "Oth
   can look up. If you are recalling it and have not checked it in this run, say "from memory, not checked".
 
 Round 1, the brief:
-- **Who is this for,** and what do they already believe about the subject?
+- **What does the listener believe about this subject today?** Three suggestions, from the documents and from
+  what people commonly say. And: **what do you believe the documents show?** (their thesis; three suggestions.)
+- **Who is this for?** Do not ask: it is business people who are not technical, unless the person said otherwise.
 - **What should they do afterwards?** One thing: fund it, stop it, ask about it, remember it.
 - **How will it be delivered?** Spoken is the default (a talk, a video, a meeting); or to be read.
 - **Anything that must be said, or must not?** Names, numbers, a phrase; subjects to stay away from.
@@ -99,7 +137,8 @@ line each: question, expected answer, real answer) and write.
 A whole story in one answer is long enough to be cut off. So each piece is its own small file, written as soon
 as it is settled, and a script puts the story together. A run that stopped goes on from what is on disk.
 
-- `brief.json`: `title`, `audience`, `after`, `delivery`, `frame` (optional), `must`, `must_not`, and `cast`: `hero` and `villain`,
+- `brief.json`: `title`, `audience`, `points` (`problem`, `why_care`, `can_we`, `ask`), `after`, `delivery`,
+  `frame` (optional), `terms` (abbreviations this audience uses, such as `AI`), `must`, `must_not`, and `cast`: `hero` and `villain`,
   each `{who, kind, facts, motive}` where `kind` is `real` (with the fact ids it rests on) or `invented`.
 - `facts/<id>.json`, one per fact (`F1.json`): `id`, `claim` (one plain sentence), `source` (a file under
   `sources/`), `quote` (copied from that file, never retyped).
@@ -116,14 +155,19 @@ story's own ("three things", "the second surprise") are written as words.
 
 ## 6. Writing the words
 
+- **Plain words.** No jargon the listener would not use at dinner. An abbreviation is spelled out or replaced
+  by what the thing does; the check fails on one that is not in the brief's `terms`. Name a product only when
+  the listener knows it.
+- **Short.** A few minutes, a few hundred words, unless the person asks for more. There is still no fixed limit.
+- **Few numbers.** Three or four in the whole story, each one the listener could repeat to someone else.
+  Never read out a table, a percentage with a decimal, or an id.
 - Open on the stakes, in the first two sentences. No greeting, no agenda, no "today I want to talk about".
 - One idea per sentence. Say a number once, with what it counts.
 - Raise the question before the answer, and let a beat pass: a sentence of what people assume.
 - Turn on a plain word: "But", "Except", "Here is what the report found."
 - End each loop on its re-hook, as a question or an unfinished thought.
 - End the story on what the audience should do, from the brief. Not on a question.
-- No length and no timing is imposed here. Write the story at the length it needs; the person reviews it and
-  cuts. Timing and pacing belong to the delivery step.
+- No timing is imposed here. The person reviews and cuts; timing and pacing belong to the delivery step.
 - The person's voice: if `~/.claude/story-it/voice.md` exists, read it and write that way. If the
   `/teleprompt-it` skill is installed and has a voice section, follow it for a spoken script.
 

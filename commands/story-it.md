@@ -48,6 +48,7 @@ A document is a PDF, Markdown, plain text, or anything pandoc reads. The story f
   the plot twist. Each question comes with three suggestions drawn from your documents; you can always give your own.
 - **The facts do not move.** Every figure in the script is held to a quote from your documents. What was made
   up for the telling (a stand-in character, an imagined scene, a twist of your own) is listed for you.
+- **Written for business people who are not technical**, unless you say otherwise: short, in plain words.
 - **No length or timing is imposed.** You get the full script to review and edit. `/teleprompt-it` sets pace
   and length afterwards, if you use it.
 - **Everything stays on this computer**, in `~/stories/`.
@@ -101,6 +102,12 @@ write to that folder.
   `invented`, told as "picture this", and listed in `story-notes.md`. A real, named person is never the villain.
 - **Never more than the document says.** "Could not be checked" is never told as "exposed". A limit the
   document states is said once, plainly, in the story.
+- **For business people who are not technical, by default.** Short, plain words, no abbreviations they would
+  not use, three or four numbers. The listener leaves able to answer: what is the problem, why do I care, can
+  we do anything about it, what do you need me to do. Not a walk through the document.
+- **Beliefs put to the test.** What the listener believes, and what the person believes the documents show,
+  are each tested against the documents and given a verdict. The person hears every verdict, including one
+  that goes against their own thesis.
 - **Interview before writing** (`references/story-loop.md`, section 3). Every creative question is a select
   with three suggestions drawn from the documents, and the person's own answer always possible.
 - **Small files, one per answer.** One fact per file, one loop per file, written as each is settled. The story
@@ -124,14 +131,15 @@ on without it. Then read every file in `sources/` in full, in parts if it is lon
 are usually in the tables and the limits, not the summary.
 
 **2 -- Mine.** Follow `references/story-loop.md`, section 2. Find the surprises, the stakes, the questions and
-what leads from one to the next. Write each as a fact file in `facts/` the moment it is found, with its quote
+what leads from one to the next. Test the beliefs (the listener's, and the person's own once they give them)
+against the documents, and give each a verdict with its evidence. Write each as a fact file in `facts/` the moment it is found, with its quote
 copied from the source. Tell the person in a few lines what the documents are and the strongest surprises found.
 
 **3 -- Interview.** Section 3 of the reference: the brief, then the cast and the twist. Three suggestions per
 creative question, specific to these documents, each different in kind. Save the answers to `brief.json` as
 they come. Ask until you can write; do not ask what the answers already tell you.
 
-**4 -- Plan.** Show the loops in order, one line each: the question, what the listener will expect, what is
+**4 -- Plan.** Write the four answers (`points` in `brief.json`) and show them. Then show the loops in order, one line each: the question, what the listener will expect, what is
 true. As many loops as the documents hold real surprises that serve this audience, usually one to five.
 Go on unless the person changes it.
 

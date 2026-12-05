@@ -12,6 +12,8 @@ Rule 3: a loop lacks a step: stakes (a character, something at risk, urgency), t
         re-hook; the head fake neither rests on a fact nor is marked as made up for the telling ("twist_kind":
         "telling", and listed under "invented"); it cites a fact that does not exist.
 Rule 4: a figure in a loop's script is in none of the facts that loop cites. Small counts are written as words.
+Rule 6: brief.json does not answer one of the four questions the story is for (points: problem, why_care,
+        can_we, ask); or a loop's script uses an abbreviation in capitals that is not in the brief's "terms".
 Rule 5: script.txt, when it is there, holds a figure that is in no fact at all (a change made by hand).
 Each failure prints as "FAIL <reason>"; any failure exits 1.
 """
@@ -22,6 +24,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import story_build  # noqa: E402
 
+POINTS = (("problem", "what is the problem"), ("why_care", "why do I care"), ("can_we", "can we do anything about it"),
+          ("ask", "what do you need me to do"))
 NUMBER = r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?"
 
 
@@ -42,6 +46,9 @@ def problems(root):
     for key in ("audience", "after", "delivery"):
         if not brief.get(key):
             out.append(f"brief.json does not say '{key}': ask, do not guess")
+    for key, name in POINTS:
+        if not (brief.get("points") or {}).get(key):
+            out.append(f"brief.json does not answer '{name}' (points.{key}): the story is for people who need that answered")
     for role in ("hero", "villain"):
         c = (brief.get("cast") or {}).get(role) or {}
         if not c.get("who"):
@@ -90,6 +97,10 @@ def problems(root):
             ok |= held.get(f, set())
         for fig in sorted(figures(l.get("script")) - ok):
             out.append(f"loop {i}: the script says {fig}, which is in none of the facts this loop cites")
+    terms = set(brief.get("terms") or [])
+    for i, l in enumerate(loops, 1):
+        for word in sorted(set(re.findall(r"\b[A-Z]{2,}s?\b", str(l.get("script") or ""))) - terms):
+            out.append(f"loop {i}: the script uses the abbreviation {word}: say it in plain words, or add it to 'terms' in brief.json if this audience uses it")
     script = os.path.join(root, "script.txt")
     if os.path.isfile(script):
         every = set()

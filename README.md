@@ -51,6 +51,16 @@ A document is a PDF, Markdown, plain text, or anything pandoc reads. The story f
 /story-it ~/stories/2026-12-05-annual-audit
 ```
 
+## Who the story is for
+
+Business people who are not technical, unless you say otherwise. The story is short, in plain words, with
+three or four numbers. They leave able to answer four questions: what is the problem, why do I care, can we do
+anything about it, and what do you need me to do.
+
+The best twists are beliefs put to the test. It asks what your listeners believe and what you believe the
+documents show, tests both against the documents, and tells you the verdict, including when the documents
+disagree with you.
+
 ## What it asks you
 
 Before it writes, it interviews you. Each creative question comes with three suggestions drawn from your
